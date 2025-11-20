@@ -15,7 +15,7 @@ typedef struct {
 } HeapNode;
 
 // Avoiding implicit declarations
-void heapify_up(HeapNode* heap, int size);
+void heapify_up(HeapNode* heap, int index);
 void heapify_down(HeapNode* heap, int size, int index);
 
 short int** read_file(char* fileName, short int* width, short int* height) {
@@ -182,7 +182,6 @@ void print_fastest_path_file(NodeInfo** info, short int width, short int height,
     int len = 0;
     int y = endX;
     int x = endY;
-    int temp;
 
 
     // Reversing through and finding optimal path
@@ -190,9 +189,10 @@ void print_fastest_path_file(NodeInfo** info, short int width, short int height,
         pathX[len] = x;
         pathY[len] = y;
         len++;
-        temp = x;
-        x = info[x][y].parentX;  // parent row
-        y = info[temp][y].parentY;  // parent column
+        int px = info[x][y].parentX;
+        int py = info[x][y].parentY;
+        x = px;
+        y = py;
     }
 
     // Opening and writing to file
