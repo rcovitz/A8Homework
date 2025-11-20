@@ -1,0 +1,13 @@
+Input
+argv 1 - .b - binary grid
+
+Output
+argv 2 - .t - text grid
+argv 3 - .f - fastest time grid for all entry locations
+argv 4 - .p - fastest path
+
+.f and .p should be in binary
+
+Extra helpful files in text instead of binary
+.ft - example output for the fastest times
+.pt - example output for the fastest path
